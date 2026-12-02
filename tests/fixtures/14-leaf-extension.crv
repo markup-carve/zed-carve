@@ -1,0 +1,14 @@
+= Leaf extension lines
+
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
+
+{#map}
+::map[Berlin]
+
+- ::badge[New]
+
+:::note
+A div name glued to its fence.
+:::
+
+Inline :abbr[HTML]{title="HyperText"} and text std::vec[0] stay inline.

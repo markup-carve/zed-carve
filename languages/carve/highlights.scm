@@ -186,6 +186,9 @@
 (strikethrough) @emphasis
 (symbol) @string.special.symbol
 (extension_inline) @keyword
+(leaf_extension) @keyword
+(leaf_extension_marker_begin) @punctuation.special
+(extension_name) @keyword
 
 ; The reserved include directive, `{{ path #section @opt:value }}` (PART 9
 ; section 19, markup-carve/carve#291). The grammar reads it BY PART since
@@ -458,3 +461,6 @@
 
 (extension_inline
   content: (content) @string)
+
+(leaf_extension
+  label: (content) @string)
