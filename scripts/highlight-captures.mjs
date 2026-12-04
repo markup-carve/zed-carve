@@ -78,6 +78,11 @@ const PAIR_IN_QUOTED_VALUE_DIRECTIVE = '{{ ch.crv @label:"a }} b" }} tail\n';
  */
 
 const CASES = [
+    { name: 'snippet definition name', source: '{$ver}: 0.2.3\n', at: [0, 2], expect: 'variable' },
+    { name: 'snippet definition marker', source: '{$ver}: 0.2.3\n', at: [0, 0], expect: 'punctuation.special' },
+    { name: 'snippet definition separator', source: '{$ver}: 0.2.3\n', at: [0, 6], expect: 'punctuation.delimiter' },
+    { name: 'snippet use name', source: 'Use {{ $ver }}.\n', at: [0, 8], expect: 'variable' },
+    { name: 'snippet use marker', source: 'Use {{ $ver }}.\n', at: [0, 4], expect: 'punctuation.special' },
     { name: 'kbd on a span', source: '[Tab]{kbd}\n', at: [0, 6], expect: 'attribute' },
     { name: 'abbr on a span', source: '[ABC]{abbr=ABC}\n', at: [0, 6], expect: 'attribute' },
     { name: 'time on a span', source: '[10:00]{time=10:00}\n', at: [0, 8], expect: 'attribute' },
@@ -140,6 +145,16 @@ const CASES = [
     { name: 'the attribute list inside a cell marker run', source: '|{> .x} a |\n', at: [0, 4], expect: 'property' },
     { name: 'an inline note closer', source: 'x ^[a note] c\n', at: [0, 10], expect: 'punctuation.bracket' },
     { name: 'inline extension content', source: 'a :abbr[HTML] b\n', at: [0, 8], expect: 'string' },
+    /*
+     * The leaf extension line (markup-carve/carve#7274, C2-B-238) and a div
+     * name glued to its fence (markup-carve/carve#7271, C2-B-119).
+     */
+    { name: 'a leaf extension marker', source: '::youtube[abc]{width=640}\n', at: [0, 0], expect: 'punctuation.special' },
+    { name: 'a leaf extension name', source: '::youtube[abc]{width=640}\n', at: [0, 2], expect: 'keyword' },
+    { name: 'a leaf extension label', source: '::youtube[abc]{width=640}\n', at: [0, 10], expect: 'string' },
+    { name: 'a leaf extension attribute', source: '::youtube[abc]{width=640}\n', at: [0, 15], expect: 'property' },
+    { name: 'control: a leaf line with trailing text is prose', source: '::a[x] y\n', at: [0, 0], expect: null },
+    { name: 'a glued div name', source: ':::note\nx\n:::\n', at: [0, 3], expect: 'type' },
     {
         name: 'a bare figure opener is a composite figure',
         source: '::: figure\n![one](a.png)\n^ (a) One\n:::\n^ Figure #: Group caption\n',

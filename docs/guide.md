@@ -15,7 +15,8 @@ grammar.
 ## Features
 
 - Syntax highlighting for Carve-style markup files, including native `|=`
-  table header cells and cell attribute blocks.
+  table header cells and cell attribute blocks, and leaf extension lines
+  such as `::youtube[ID]{title="T"}`.
 - Language server integration (diagnostics, completions, hover,
   go-to-definition, references, rename, code actions, folding, formatting)
   via [carve-lsp](https://github.com/markup-carve/carve-lsp), installed
