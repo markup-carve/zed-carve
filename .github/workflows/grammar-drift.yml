@@ -65,14 +65,15 @@ jobs:
           set -euo pipefail
           rev="${REV_OVERRIDE:-}"
           [ -n "${rev}" ] || rev="$(sed -n '/^\[grammars\.carve\]/,/^\[/p' extension.toml \
-                 | grep -oE 'rev *= *"[0-9a-f]{40}"' | grep -oE '[0-9a-f]{40}' | head -1)"
+                 | grep -oE 'rev *= *"([0-9a-f]{40}|[0-9]+\.[0-9]+\.[0-9]+)"' \
+                 | cut -d'"' -f2 | head -1)"
           fail() {
             printf '%s\n' "$1" > "${RUNNER_TEMP}/drift-reason.txt"
             echo "::error::$1"
             exit 1
           }
           if [ -z "${rev}" ]; then
-            fail "extension.toml: [grammars.carve] has no 40-hex rev"
+            fail "extension.toml: [grammars.carve] has no full commit or numbered release tag"
           fi
           if ! git -C tree-sitter-carve cat-file -e "${rev}^{commit}" 2>/dev/null; then
             fail "the grammar pins ${rev}, which is not a commit in markup-carve/tree-sitter-carve"

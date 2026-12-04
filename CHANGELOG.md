@@ -8,7 +8,8 @@ Releases before 0.1.4 are described on the
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-11-27
+## [0.2.0] - 2026-12-04
+
 Zed highlights Carve 0.2.
 
 ### Breaking
@@ -23,7 +24,6 @@ Zed highlights Carve 0.2.
 - An ordered task item's box takes the same color as a bullet task box (#116).
 - Snippet definitions (`{$name}: value`) and uses (`{{ $name }}`) are highlighted (#127).
 - Leaf extension lines (`::youtube[ID]{width=640}`) and glued div names (`:::note`) are highlighted (#129).
-
 
 **Full Changelog**: https://github.com/markup-carve/zed-carve/compare/v0.1.9...v0.2.0
 
