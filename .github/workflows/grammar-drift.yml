@@ -127,7 +127,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -B "${branch}"
-          sed -i "s/${OLD}/${NEW}/g" extension.toml
+          python3 - <<'PYREPIN'
+          import os
+          from pathlib import Path
+          path = Path("extension.toml")
+          source = path.read_text()
+          old = f'rev = "{os.environ["OLD"]}"'
+          new = f'rev = "{os.environ["NEW"]}"'
+          if source.count(old) != 1:
+              raise SystemExit(f"expected one grammar pin matching {old}")
+          path.write_text(source.replace(old, new))
+          PYREPIN
           git commit -q -am "chore: move the grammar pin to tree-sitter-carve ${short}"
           git push -q --force "${remote}" "${branch}"
 
