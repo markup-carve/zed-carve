@@ -20,7 +20,3 @@ Open a `.crv` file to use Carve highlighting and language server features.
 - [Carve documentation](https://markup-carve.github.io/carve/)
 - [Setup and full guide](docs/guide.md)
 - [Documentation index](docs/README.md)
-
-## License
-
-[MIT](LICENSE)
