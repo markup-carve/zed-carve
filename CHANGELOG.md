@@ -8,9 +8,12 @@ Releases before 0.1.4 are described on the
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+
 ### Fixes
 
-- The grammar is pinned by commit hash. Zed's registry build cannot check out a tag name, so v0.2.0, which pinned `rev = "0.2.0"`, could not be built for the registry. CI now packages the extension with Zed's own `zed-extension` builder (#109).
+- The grammar is pinned by commit hash. Zed's registry build cannot check out a tag name, so v0.2.0, which pinned `rev = "0.2.0"`, could not be built for the registry. CI now packages the extension with Zed's own `zed-extension` builder (#109, #137).
+- The grammar moves to tree-sitter-carve `b4ca386`. A title or label glued to a code fence's language no longer leaves an error node, and lists nested more than 280 levels deep parse in the WASM build Zed loads (#134).
 
 ## [0.2.0] - 2026-12-04
 
