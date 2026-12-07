@@ -35,7 +35,8 @@ jobs:
 
       # Parse extension.toml once, fail fast if it is malformed, and export the
       # pinned grammar coordinates for the later steps. The rev must be a full
-      # commit hash or a numbered release tag; branch names are not stable pins.
+      # commit hash: Zed's builder runs `git checkout <rev>` after a shallow
+      # fetch, which fails for a tag name (zed-carve v0.2.0 shipped one).
       - name: Validate extension.toml and grammar pin
         id: manifest
         run: |
@@ -53,8 +54,8 @@ jobs:
           rev = grammar.get("rev")
           if not repo:
               sys.exit("extension.toml: [grammars.carve] is missing 'repository'")
-          if not isinstance(rev, str) or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9]+\.[0-9]+\.[0-9]+)", rev):
-              sys.exit(f"extension.toml: [grammars.carve] rev must be a full commit or numbered release tag, got: {rev!r}")
+          if not isinstance(rev, str) or not re.fullmatch(r"[0-9a-f]{40}", rev):
+              sys.exit(f"extension.toml: [grammars.carve] rev must be a full commit hash, got: {rev!r}")
 
           # The language config must also be valid TOML.
           with open("languages/carve/config.toml", "rb") as f:
@@ -70,8 +71,8 @@ jobs:
           print(f"extension.toml ok; grammar {repo}@{rev}", file=sys.stderr)
           PY
 
-      # Fetch the grammar at exactly the pinned rev. A shallow fetch keeps
-      # this cheap and proves the commit or release tag exists upstream.
+      # Fetch the grammar at exactly the pinned rev, with the same two commands
+      # Zed's extension builder runs.
       - name: Fetch pinned tree-sitter-carve grammar
         run: |
           set -euo pipefail
@@ -80,12 +81,8 @@ jobs:
           git init grammar
           cd grammar
           git remote add origin "$repo"
-          if [[ "$rev" =~ ^[0-9a-f]{40}$ ]]; then
-            git fetch --depth 1 origin "$rev"
-          else
-            git fetch --depth 1 origin "refs/tags/$rev"
-          fi
-          git checkout FETCH_HEAD
+          git fetch --depth 1 origin "$rev"
+          git checkout "$rev"
 
       # Build and run the grammar's own corpus tests in the directory Zed
       # compiles (`path` in extension.toml). The generated parser is committed
@@ -211,3 +208,35 @@ jobs:
 
       - name: Build
         run: cargo build --release --target wasm32-wasip2
+
+  zed-package:
+    name: Package with Zed's extension builder
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # The zed-extension CLI build that zed-industries/extensions CI uses
+      # (ZED_EXTENSION_CLI_SHA in its ci.yml). Keep the two in step.
+      ZED_EXTENSION_CLI_SHA: 9ee3c503a4bbbc6b4a0f8a789acca4871d773223
+    steps:
+      - name: Check out extension
+        uses: actions/checkout@v7
+
+      - name: Install wasm32-wasip2 target
+        run: rustup target add wasm32-wasip2
+
+      - name: Download zed-extension CLI
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/zed-extension" \
+            "https://zed-extension-cli.nyc3.digitaloceanspaces.com/$ZED_EXTENSION_CLI_SHA/x86_64-unknown-linux-gnu/zed-extension"
+          chmod +x "$RUNNER_TEMP/zed-extension"
+
+      # The registry builds the extension with this command. It fetches the
+      # grammar, compiles extension and grammar, and loads every language.
+      - name: Package extension
+        run: |
+          mkdir -p "$RUNNER_TEMP/scratch" "$RUNNER_TEMP/out"
+          RUST_LOG=info "$RUNNER_TEMP/zed-extension" \
+            --scratch-dir "$RUNNER_TEMP/scratch" \
+            --source-dir "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/out"
+          cat "$RUNNER_TEMP/out/manifest.json"

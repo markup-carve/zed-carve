@@ -8,6 +8,10 @@ Releases before 0.1.4 are described on the
 
 ## [Unreleased]
 
+### Fixes
+
+- The grammar is pinned by commit hash. Zed's registry build cannot check out a tag name, so v0.2.0, which pinned `rev = "0.2.0"`, could not be built for the registry. CI now packages the extension with Zed's own `zed-extension` builder (#109).
+
 ## [0.2.0] - 2026-12-04
 
 Zed highlights Carve 0.2.
