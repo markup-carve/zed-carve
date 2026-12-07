@@ -84,9 +84,9 @@ jobs:
           print(f"ok   all three surfaces declare {ver}")
           PY
 
-      # The grammar pin is part of what a release ships. A numbered upstream
-      # release tag or full commit identifies the grammar reproducibly.
-      - name: The grammar is pinned to a release tag or full commit
+      # The grammar pin is part of what a release ships. Zed's builder only
+      # checks out a full commit hash; a tag name fails in the registry.
+      - name: The grammar is pinned to a full commit
         run: |
           python3 - <<'PY'
           import re, sys, tomllib
@@ -94,8 +94,8 @@ jobs:
           if grammar is None:
               sys.exit("::error::extension.toml has no [grammars.carve] section")
           rev = grammar.get("rev")
-          if not isinstance(rev, str) or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9]+\.[0-9]+\.[0-9]+)", rev):
-              sys.exit(f"::error::[grammars.carve] rev must be a numbered release tag or full commit, got: {rev!r}")
+          if not isinstance(rev, str) or not re.fullmatch(r"[0-9a-f]{40}", rev):
+              sys.exit(f"::error::[grammars.carve] rev must be a full commit hash, got: {rev!r}")
           print(f"ok   grammar pinned at {rev}")
           PY
 

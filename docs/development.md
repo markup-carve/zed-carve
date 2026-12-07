@@ -11,8 +11,9 @@ Zed fetches the configured Tree-sitter grammar on first install. Reinstall the
 dev extension after changing the pinned grammar revision in `extension.toml` so
 Zed rebuilds it.
 
-The extension targets Carve 0.2. The grammar pin points at the published
-tree-sitter-carve `0.2.0` release tag, whose root holds the Carve 0.2 grammar.
+The extension targets Carve 0.2. The grammar pin is a full tree-sitter-carve
+commit hash. Zed's builder cannot check out a tag name, so a pin like `0.2.0`
+fails when the registry builds the extension.
 
 ## Testing
 
@@ -20,7 +21,8 @@ There is no standalone Zed extension test runner in the Zed CLI. The
 [`CI workflow`](../.github/workflows/ci.yml) validates the following on every
 push and pull request:
 
-- `extension.toml` is valid and pins a numbered grammar release tag or full commit hash.
+- `extension.toml` is valid and pins the grammar to a full commit hash.
+- Zed's `zed-extension` packager, the build the extension registry runs, compiles the extension and grammar and loads the language.
 - The pinned grammar passes its corpus.
 - Every query compiles against that exact grammar revision.
 - The captures an editor would actually paint resolve as expected.
