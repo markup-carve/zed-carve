@@ -110,7 +110,7 @@ const CASES = [
     { name: 'the second native header cell', source: '|= Name |= Qty |\n| a | 1 |\n', at: [0, 9], expect: 'title', under: true },
     { name: 'a data cell below native headers', source: '|= Name |= Qty |\n| a | 1 |\n', at: [1, 1], expect: null },
     { name: 'a native row header in a body row', source: '| a |= b |\n', at: [0, 5], expect: 'title', under: true },
-    { name: 'a glued alignment mark is header text', source: '|=> Qty |\n| 1 |\n', at: [0, 1], expect: 'title', under: true },
+    { name: 'deprecated glued alignment is text', source: '|=> Qty |\n| 1 |\n', at: [0, 1], expect: null },
     { name: 'an empty native header cell', source: '|= |= a |\n| 1 | 2 |\n', at: [0, 1], expect: 'title', under: true },
     { name: 'control: =x with no padding space is a data cell', source: '|=x |\n| a |\n', at: [0, 1], expect: null },
     { name: 'inline markup inside a native header keeps its color', source: '|= {=x=} |\n| a |\n', at: [0, 3], expect: 'punctuation.delimiter' },
