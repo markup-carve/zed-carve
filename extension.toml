@@ -1,7 +1,7 @@
 id = "carve"
 name = "Carve"
 description = "Syntax highlighting for Carve, a lightweight markup language for documents and the web"
-version = "0.2.1"
+version = "0.2.2"
 schema_version = 1
 authors = ["Mark Scherer <dereuromark@users.noreply.github.com>"]
 repository = "https://github.com/markup-carve/zed-carve"
@@ -13,7 +13,7 @@ capabilities = []
 
 [grammars.carve]
 repository = "https://github.com/markup-carve/tree-sitter-carve"
-rev = "156f3134eb5dae28bf4a86fa3a8d3a701c6f5fec"
+rev = "f49784d1eb39e5835ea9bd9dd889645812728cad"
 
 [language_servers.carve-lsp]
 name = "Carve LSP"
