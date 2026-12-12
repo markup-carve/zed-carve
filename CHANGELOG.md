@@ -13,7 +13,7 @@ Releases before 0.1.4 are described on the
 ### Fixes
 
 - Update the tree-sitter grammar to the final Carve 0.2.1 arrow and comparison rules (#140).
-- Highlight the twelve exact arrows and three comparison signs recognized by that grammar; longer lookalikes remain prose.
+- Highlight the twelve exact arrows and three comparison signs recognized by that grammar; longer lookalikes remain prose (#142).
 
 ## [0.2.1] - 2026-12-07
 
