@@ -78,6 +78,18 @@ const PAIR_IN_QUOTED_VALUE_DIRECTIVE = '{{ ch.crv @label:"a }} b" }} tail\n';
  */
 
 const CASES = [
+    ...['-->', '<--', '<-->', '==>', '<==', '<==>', '--->', '<---', '<--->', '===>', '<===', '<===>', '!=', '<=', '>='].map(
+        (sign) => ({ name: `exact operator ${sign}`, source: `a ${sign} b\n`, at: [0, 2], expect: 'string.special' }),
+    ),
+    ...['<=>', '!==', '<->', '---->', '-->>'].map((sign) => ({
+        name: `unscoped operator run ${sign}`,
+        source: `a ${sign} b\n`,
+        at: [0, 2],
+        expect: null,
+    })),
+    { name: 'exact arrow in a braced span', source: '{=a ==> b=}\n', at: [0, 4], expect: 'string.special' },
+    { name: 'exact comparison in a braced span', source: '{-a != b-}\n', at: [0, 4], expect: 'string.special' },
+    { name: 'longer run in a braced span', source: '{=a <=> b=}\n', at: [0, 4], expect: null },
     { name: 'snippet definition name', source: '{$ver}: 0.2.3\n', at: [0, 2], expect: 'variable' },
     { name: 'snippet definition marker', source: '{$ver}: 0.2.3\n', at: [0, 0], expect: 'punctuation.special' },
     { name: 'snippet definition separator', source: '{$ver}: 0.2.3\n', at: [0, 6], expect: 'punctuation.delimiter' },
