@@ -165,6 +165,11 @@
   (quotation_marks)
 ] @string.special
 
+; C2-I-115 arrows and C2-I-117 comparisons are colored only when the entire
+; run is an exact sign. Longer lookalikes remain prose.
+([(operator_run) (braced_operator_run)] @string.special
+  (#match? @string.special "^(?:<--->|<-->|<---|<--|--->|-->|<===>|<==>|<===|<==|===>|==>|!=|<=|>=)$"))
+
 ; Definition list terms.
 (list_item (term) @type)
 
