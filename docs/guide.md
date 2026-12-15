@@ -47,21 +47,23 @@ grammar.
 
 ## Export and import
 
-### Export to Markdown, HTML or PDF
+### Export to Markdown or HTML
 
-carve-lsp offers three code actions on a `.crv` file, **Export as Markdown**,
-**Export as HTML** and **Export as PDF**. Open the code actions menu (`ctrl-.`
-on Linux and Windows, `cmd-.` on macOS) and pick one. Zed applies a Markdown or
-HTML export as an unsaved buffer (`notes.md` or `notes.html` next to
-`notes.crv`), so save that buffer to write the file.
+With a `.crv` file open, use the code actions menu (`ctrl-.` on Linux and
+Windows, `cmd-.` on macOS). By default, carve-lsp offers **Export as Markdown**
+and **Export as HTML**. Zed opens the result in an unsaved buffer next to the
+source. For example, save the buffer to write `notes.md` or `notes.html` next
+to `notes.crv`.
 
-**Export as PDF** is run by the server, which writes `notes.pdf` itself. It
-uses `crv2pdf` from [carve-pdf](https://github.com/markup-carve/carve-pdf) when
-that is on `PATH` (clone it and run `make install`); that gives the better page
-layout. Otherwise it prints the rendered HTML with an installed Chrome,
-Chromium or Edge in headless mode. Neither tool comes with carve-lsp. To point
-at a specific executable, pass the `carve.pdf` keys as initialization options
-in your Zed `settings.json`:
+### Enable PDF export
+
+Install [crv2pdf](https://github.com/markup-carve/carve-pdf) on the
+`PATH` available to Zed. If the server cannot find `crv2pdf`, it looks for
+Chrome, Chromium or Edge to print the rendered HTML in headless mode.
+Neither tool comes with carve-lsp.
+
+Installing a converter alone does not enable **Export as PDF**. Set
+`pdfExportCommand` to `true` in Zed's `settings.json`:
 
 ```json
 {
@@ -69,10 +71,7 @@ in your Zed `settings.json`:
     "carve-lsp": {
       "initialization_options": {
         "carve": {
-          "pdf": {
-            "crv2pdfPath": "/path/to/crv2pdf",
-            "browserPath": "/path/to/chromium"
-          }
+          "pdfExportCommand": true
         }
       }
     }
@@ -80,35 +79,38 @@ in your Zed `settings.json`:
 }
 ```
 
-Set only the key you need: a configured `crv2pdfPath` is always used, and
-`browserPath` applies only when no `crv2pdf` is found. A failed export shows
-the tool's error output.
+Restart the language server, then choose **Export as PDF** from the code
+actions menu. The server writes `notes.pdf` directly next to `notes.crv`.
 
 ### Import from Markdown or HTML
 
-Converting the other way uses `carve migrate`, which prints the Carve source to
-stdout. It needs the `carve` CLI on PATH, installed with
+Install the `carve` CLI on your `PATH` with
 `npm install -g @markup-carve/carve` or `cargo install carve-lang`.
-Add a task to `~/.config/zed/tasks.json`:
+Add this task to `~/.config/zed/tasks.json` on systems with a POSIX shell:
 
 ```json
 [
   {
     "label": "Carve: import Markdown as .crv",
-    "command": "sh",
-    "args": [
-      "-c",
-      "carve migrate --from markdown \"$ZED_FILE\" > \"$ZED_DIRNAME/$ZED_STEM.crv\""
-    ],
+    "shell": { "program": "sh" },
+    "env": {
+      "CARVE_SOURCE": "$ZED_FILE",
+      "CARVE_OUTPUT": "$ZED_DIRNAME/$ZED_STEM.crv"
+    },
+    "command": "if [ -e \"$CARVE_OUTPUT\" ] || [ -L \"$CARVE_OUTPUT\" ]; then echo \"Already exists: $CARVE_OUTPUT\" >&2; exit 1; fi; carve import --from markdown \"$CARVE_SOURCE\" --output \"$CARVE_OUTPUT\"",
     "use_new_terminal": false,
     "reveal": "no_focus"
   }
 ]
 ```
 
-With a `.md` file open, run **task: spawn** and pick the task. It writes
-`notes.crv` next to `notes.md` and overwrites an existing one without asking.
-For HTML, copy the task and use `--from html`.
+Save `notes.md`, run **task: spawn** and choose **Carve: import Markdown as .crv**.
+The task creates `notes.crv` next to the source. If that path already exists,
+the task stops before calling Carve. Rename the source or move the existing
+output before trying again.
+
+For HTML, duplicate the task, change its label to **Carve: import HTML as .crv**
+and change `--from markdown` to `--from html`. Run it on a saved HTML file.
 
 ## Installation
 
