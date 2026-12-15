@@ -12,11 +12,13 @@ Releases before 0.1.4 are described on the
 
 ### Fixes
 
+- The guide shows how to import Markdown and HTML without overwriting existing files and how to enable PDF export in Zed (#149).
+
 - The guide drops obsolete minimum language server versions for Markdown, HTML, and PDF exports (#145).
 
 ### Improvements
 
-- This release is built on Carve 0.2.2 and pins the Tree-sitter grammar to commit `dd61565` (#144).
+- This release was tested with Carve 0.2.2 and pins the Tree-sitter grammar to commit `dd61565` (#144).
 - The README explains how Zed uses the pinned grammar and checks npm for the latest `carve-lsp` at startup (#145).
 
 ## [0.2.2] - 2026-12-12
