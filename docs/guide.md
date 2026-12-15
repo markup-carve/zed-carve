@@ -53,9 +53,7 @@ carve-lsp offers three code actions on a `.crv` file, **Export as Markdown**,
 **Export as HTML** and **Export as PDF**. Open the code actions menu (`ctrl-.`
 on Linux and Windows, `cmd-.` on macOS) and pick one. Zed applies a Markdown or
 HTML export as an unsaved buffer (`notes.md` or `notes.html` next to
-`notes.crv`), so save that buffer to write the file. Those two actions need a
-carve-lsp release newer than 0.1.7; the PDF action needs carve-lsp after
-0.1.15.
+`notes.crv`), so save that buffer to write the file.
 
 **Export as PDF** is run by the server, which writes `notes.pdf` itself. It
 uses `crv2pdf` from [carve-pdf](https://github.com/markup-carve/carve-pdf) when
