@@ -47,21 +47,19 @@ grammar.
 
 ## Export and import
 
-### Export to Markdown, HTML or PDF
+### Export to Markdown or HTML
 
-carve-lsp offers three code actions on a `.crv` file, **Export as Markdown**,
-**Export as HTML** and **Export as PDF**. Open the code actions menu (`ctrl-.`
-on Linux and Windows, `cmd-.` on macOS) and pick one. Zed applies a Markdown or
-HTML export as an unsaved buffer (`notes.md` or `notes.html` next to
-`notes.crv`), so save that buffer to write the file.
+With a `.crv` file open, use the code actions menu (`ctrl-.` on Linux and
+Windows, `cmd-.` on macOS). By default, carve-lsp offers **Export as Markdown**
+and **Export as HTML**. Zed opens the result in an unsaved buffer next to the
+source. For example, save the buffer to write `notes.md` or `notes.html` next
+to `notes.crv`.
 
-**Export as PDF** is run by the server, which writes `notes.pdf` itself. It
-uses `crv2pdf` from [carve-pdf](https://github.com/markup-carve/carve-pdf) when
-that is on `PATH` (clone it and run `make install`); that gives the better page
-layout. Otherwise it prints the rendered HTML with an installed Chrome,
-Chromium or Edge in headless mode. Neither tool comes with carve-lsp. To point
-at a specific executable, pass the `carve.pdf` keys as initialization options
-in your Zed `settings.json`:
+### Enable PDF export
+
+To add **Export as PDF**, set `pdfExportCommand` to `true` in Zed's
+`settings.json` and restart the language server. Setting a converter path
+alone does not enable the action. This example uses a custom `crv2pdf` path:
 
 ```json
 {
@@ -69,9 +67,9 @@ in your Zed `settings.json`:
     "carve-lsp": {
       "initialization_options": {
         "carve": {
+          "pdfExportCommand": true,
           "pdf": {
-            "crv2pdfPath": "/path/to/crv2pdf",
-            "browserPath": "/path/to/chromium"
+            "crv2pdfPath": "/path/to/crv2pdf"
           }
         }
       }
@@ -80,9 +78,14 @@ in your Zed `settings.json`:
 }
 ```
 
-Set only the key you need: a configured `crv2pdfPath` is always used, and
-`browserPath` applies only when no `crv2pdf` is found. A failed export shows
-the tool's error output.
+Replace the example path with your [crv2pdf](https://github.com/markup-carve/carve-pdf)
+executable, or omit the `pdf` object to let the server look for `crv2pdf` on
+`PATH`. If it finds none, it tries Chrome, Chromium or Edge in headless mode.
+Use `browserPath` instead of `crv2pdfPath` to specify the browser in that case.
+Neither tool comes with carve-lsp.
+
+When you choose **Export as PDF**, the server writes `notes.pdf` directly
+next to `notes.crv`.
 
 ### Import from Markdown or HTML
 
