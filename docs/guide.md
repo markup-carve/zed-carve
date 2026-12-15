@@ -57,9 +57,13 @@ to `notes.crv`.
 
 ### Enable PDF export
 
-To add **Export as PDF**, set `pdfExportCommand` to `true` in Zed's
-`settings.json` and restart the language server. Setting a converter path
-alone does not enable the action. This example uses a custom `crv2pdf` path:
+Install [crv2pdf](https://github.com/markup-carve/carve-pdf) on the
+`PATH` available to Zed. If the server cannot find `crv2pdf`, it looks for
+Chrome, Chromium or Edge to print the rendered HTML in headless mode.
+Neither tool comes with carve-lsp.
+
+Installing a converter alone does not enable **Export as PDF**. Set
+`pdfExportCommand` to `true` in Zed's `settings.json`:
 
 ```json
 {
@@ -67,10 +71,7 @@ alone does not enable the action. This example uses a custom `crv2pdf` path:
     "carve-lsp": {
       "initialization_options": {
         "carve": {
-          "pdfExportCommand": true,
-          "pdf": {
-            "crv2pdfPath": "/path/to/crv2pdf"
-          }
+          "pdfExportCommand": true
         }
       }
     }
@@ -78,14 +79,8 @@ alone does not enable the action. This example uses a custom `crv2pdf` path:
 }
 ```
 
-Replace the example path with your [crv2pdf](https://github.com/markup-carve/carve-pdf)
-executable, or omit the `pdf` object to let the server look for `crv2pdf` on
-`PATH`. If it finds none, it tries Chrome, Chromium or Edge in headless mode.
-Use `browserPath` instead of `crv2pdfPath` to specify the browser in that case.
-Neither tool comes with carve-lsp.
-
-When you choose **Export as PDF**, the server writes `notes.pdf` directly
-next to `notes.crv`.
+Restart the language server, then choose **Export as PDF** from the code
+actions menu. The server writes `notes.pdf` directly next to `notes.crv`.
 
 ### Import from Markdown or HTML
 
