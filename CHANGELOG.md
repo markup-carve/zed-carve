@@ -8,6 +8,17 @@ Releases before 0.1.4 are described on the
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-15
+
+### Fixes
+
+- The guide drops obsolete minimum language server versions for Markdown, HTML, and PDF exports (#145).
+
+### Improvements
+
+- This release is built on Carve 0.2.2 and pins the Tree-sitter grammar to commit `dd61565` (#144).
+- The README explains how Zed uses the pinned grammar and checks npm for the latest `carve-lsp` at startup (#145).
+
 ## [0.2.2] - 2026-12-12
 
 ### Fixes
