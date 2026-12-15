@@ -86,10 +86,9 @@ the tool's error output.
 
 ### Import from Markdown or HTML
 
-Converting the other way uses `carve migrate`, which prints the Carve source to
-stdout. It needs the `carve` CLI on PATH, installed with
+Install the `carve` CLI on your `PATH` with
 `npm install -g @markup-carve/carve` or `cargo install carve-lang`.
-Add a task to `~/.config/zed/tasks.json`:
+Add this task to `~/.config/zed/tasks.json` on systems with a POSIX shell:
 
 ```json
 [
@@ -98,7 +97,11 @@ Add a task to `~/.config/zed/tasks.json`:
     "command": "sh",
     "args": [
       "-c",
-      "carve migrate --from markdown \"$ZED_FILE\" > \"$ZED_DIRNAME/$ZED_STEM.crv\""
+      "if [ -e \"$3\" ] || [ -L \"$3\" ]; then echo \"Already exists: $3\" >&2; exit 1; fi; exec carve import --from \"$1\" \"$2\" --output \"$3\"",
+      "carve-import",
+      "markdown",
+      "$ZED_FILE",
+      "$ZED_DIRNAME/$ZED_STEM.crv"
     ],
     "use_new_terminal": false,
     "reveal": "no_focus"
@@ -106,9 +109,13 @@ Add a task to `~/.config/zed/tasks.json`:
 ]
 ```
 
-With a `.md` file open, run **task: spawn** and pick the task. It writes
-`notes.crv` next to `notes.md` and overwrites an existing one without asking.
-For HTML, copy the task and use `--from html`.
+Save `notes.md`, run **task: spawn** and choose **Carve: import Markdown as .crv**.
+The task creates `notes.crv` next to the source. If that path already exists,
+the task stops before calling Carve. Rename the source or move the existing
+output before trying again.
+
+For HTML, duplicate the task, change its label to **Carve: import HTML as .crv**
+and replace the `"markdown"` argument with `"html"`. Run it on a saved HTML file.
 
 ## Installation
 
