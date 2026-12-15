@@ -97,15 +97,12 @@ Add this task to `~/.config/zed/tasks.json` on systems with a POSIX shell:
 [
   {
     "label": "Carve: import Markdown as .crv",
-    "command": "sh",
-    "args": [
-      "-c",
-      "if [ -e \"$3\" ] || [ -L \"$3\" ]; then echo \"Already exists: $3\" >&2; exit 1; fi; exec carve import --from \"$1\" \"$2\" --output \"$3\"",
-      "carve-import",
-      "markdown",
-      "$ZED_FILE",
-      "$ZED_DIRNAME/$ZED_STEM.crv"
-    ],
+    "shell": { "program": "sh" },
+    "env": {
+      "CARVE_SOURCE": "$ZED_FILE",
+      "CARVE_OUTPUT": "$ZED_DIRNAME/$ZED_STEM.crv"
+    },
+    "command": "if [ -e \"$CARVE_OUTPUT\" ] || [ -L \"$CARVE_OUTPUT\" ]; then echo \"Already exists: $CARVE_OUTPUT\" >&2; exit 1; fi; carve import --from markdown \"$CARVE_SOURCE\" --output \"$CARVE_OUTPUT\"",
     "use_new_terminal": false,
     "reveal": "no_focus"
   }
@@ -118,7 +115,7 @@ the task stops before calling Carve. Rename the source or move the existing
 output before trying again.
 
 For HTML, duplicate the task, change its label to **Carve: import HTML as .crv**
-and replace the `"markdown"` argument with `"html"`. Run it on a saved HTML file.
+and change `--from markdown` to `--from html`. Run it on a saved HTML file.
 
 ## Installation
 
