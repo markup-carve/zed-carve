@@ -113,6 +113,18 @@ const CASES = [
     { name: 'table above a quoted csv code include', source: '> {table}\n> {{ data.csv @code:csv }}\n', at: [0, 3], expect: 'attribute' },
     { name: 'table above a code include of another language', source: '{table}\n{{ a.js @code:js }}\n', at: [0, 1], expect: 'property' },
     { name: 'table above a plain csv include', source: '{table}\n{{ data.csv }}\n', at: [0, 1], expect: 'property' },
+    /*
+     * Opener attributes (C2-B-254): the run that ends a fence or div opener is
+     * attribute syntax, not code, so its braces and parts keep their colors.
+     */
+    { name: 'code fence opener attribute brace', source: '```js {.x #y}\ncode\n```\n', at: [0, 6], expect: 'punctuation.bracket' },
+    { name: 'code fence opener attribute closing brace', source: '```js {.x #y}\ncode\n```\n', at: [0, 12], expect: 'punctuation.bracket' },
+    { name: 'code fence opener attribute class', source: '```js {.x #y}\ncode\n```\n', at: [0, 7], expect: 'type' },
+    { name: 'code fence opener attribute id', source: '```js {.x #y}\ncode\n```\n', at: [0, 10], expect: 'tag' },
+    { name: 'code fence opener attribute key', source: '```js {k=v}\ncode\n```\n', at: [0, 7], expect: 'property' },
+    { name: 'div opener attribute brace', source: '::: note {#id .c}\nbody\n:::\n', at: [0, 9], expect: 'punctuation.bracket' },
+    { name: 'div opener attribute id', source: '::: note {#id .c}\nbody\n:::\n', at: [0, 10], expect: 'tag' },
+    { name: 'figure opener attribute id', source: '::: figure {#f}\n![a](a.png)\n:::\n', at: [0, 12], expect: 'tag' },
     { name: 'abbr above prose', source: '{abbr=x}\ntext\n', at: [0, 1], expect: 'property' },
     /*
      * Native `|=` header cells (CARVE-P9-006) take the header color that a GFM

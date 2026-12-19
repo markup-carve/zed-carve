@@ -1,0 +1,17 @@
+= Opener attributes
+
+```js {.x #y}
+const a = 1;
+```
+
+``` {k=v}
+plain
+```
+
+::: note {#id .c}
+A note.
+:::
+
+::: figure {#f}
+![a](a.png)
+:::
