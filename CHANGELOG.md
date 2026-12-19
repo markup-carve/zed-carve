@@ -10,9 +10,12 @@ Releases before 0.1.4 are described on the
 
 ## [0.2.4] - 2026-12-19
 
-### Improvements
+### Fixes
 
 - Fence and div openers color their trailing attribute run, such as `{.x #y}` in ```` ```js {.x #y} ```` or `{#id}` in `::: note {#id}`, as attributes instead of code (#151).
+
+### Improvements
+
 - This release pins the Tree-sitter grammar to tree-sitter-carve 0.2.2, commit `666cc4e` (#150, #151).
 
 ## [0.2.3] - 2026-12-15
