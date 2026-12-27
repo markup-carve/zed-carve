@@ -146,6 +146,9 @@ jobs:
       - name: Resolve effective highlight captures
         run: TS_CLI="npx --yes $TS_CLI" node scripts/highlight-captures.mjs
 
+      - name: Test the outline, snippets, and capture script
+        run: TS_CLI="npx --yes $TS_CLI" node --test scripts/extension.test.mjs
+
       # Parse every fixture under tests/ with the pinned grammar. A grammar
       # change that introduces a parse error on real Carve syntax is caught
       # here. This is the test runner for tests/ (the fixtures are the corpus).
@@ -192,6 +195,9 @@ jobs:
 
       - name: cargo clippy
         run: cargo clippy --release --target wasm32-wasip2 --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test
 
   build-wasm:
     name: Build extension WASM

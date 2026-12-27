@@ -82,16 +82,15 @@
 ; Tables.
 (table_header) @title
 
-; A native `|=` header cell (CARVE-P9-006). The cell has no node of its own:
-; without an attribute block the cell text decides (`=`, an optional
-; alignment run, the padding space; `|=x |` is a data cell), with one the
-; marker run the grammar already read does. The `=` itself is captured below.
-((table_cell) @title
-  (#match? @title "^=([<>~][\\^~v]?|\\?[\\^~v])? "))
-((table_cell
-  .
-  (table_cell_attributes) @_run) @title
-  (#match? @_run "^="))
+; A native `|=` header cell (C2-B-171). The cell has no node of its own, so the
+; character behind the `=` decides; `|=x |` is a data cell. Header cells and
+; span marks are read in rows only: a continuation fragment has neither
+; (C2-B-185). The `=` itself is captured below.
+([
+  (table_header (table_cell) @title)
+  (table_row (table_cell) @title)
+]
+  (#match? @title "^=([ \\t{<>?~]|$)"))
 
 ; The cell's marker run and attribute block, `|={>} ` or `|{.x} `.
 (table_cell_attributes) @attribute
@@ -114,20 +113,36 @@
   "+" @operator)
 
 ; The `=` of a native header cell.
-((table_cell
-  .
-  "=" @operator) @_cell
-  (#match? @_cell "^=([<>~][\\^~v]?|\\?[\\^~v])? "))
+([
+  (table_header (table_cell . "=" @operator) @_cell)
+  (table_row (table_cell . "=" @operator) @_cell)
+]
+  (#match? @_cell "^=([ \\t{<>?~]|$)"))
 
-; A cell holding only `^` or `<` is a row span or a column span.
-((table_cell
-  .
-  [
-    "^"
-    "<"
-  ] @operator
-  .) @_cell
-  (#match? @_cell "^[ \\t]*[<^][ \\t]*$"))
+; A cell holding only `^` or `<` is a row span or a column span, behind an
+; optional header mark (C2-B-172).
+([
+  (table_header (table_cell ["^" "<"] @operator .) @_cell)
+  (table_row (table_cell ["^" "<"] @operator .) @_cell)
+]
+  (#match? @_cell "^(=[ \\t])?[ \\t]*[<^][ \\t]*$"))
+
+; The same behind an attribute block. The node proves the block valid; the
+; grammar has none for a glued or a chained block.
+([
+  (table_header
+    (table_cell . (table_cell_attributes) ["^" "<"] @operator .) @_cell)
+  (table_row
+    (table_cell . (table_cell_attributes) ["^" "<"] @operator .) @_cell)
+]
+  (#match? @_cell "^=?\\{([^{}\"']|\"([^\"\\\\]|\\\\.)*\"|'([^'\\\\]|\\\\.)*')*\\}[ \\t]*[<^][ \\t]*$"))
+
+; `|=<|` is a header mark and a column span in one token.
+([
+  (table_header (table_cell (operator_run) @operator) @_cell)
+  (table_row (table_cell (operator_run) @operator) @_cell)
+]
+  (#match? @_cell "^=<[ \\t]*$"))
 
 (table_caption (marker) @punctuation.special)
 (table_caption) @emphasis

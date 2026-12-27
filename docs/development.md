@@ -26,6 +26,9 @@ push and pull request:
 - The pinned grammar passes its corpus.
 - Every query compiles against that exact grammar revision.
 - The captures an editor would actually paint resolve as expected.
+- The outline lists the expected names, the task snippet offers every state, and
+  a failed capture check leaves no temporary files.
+- A failed update check keeps an installed language server usable.
 - Every fixture parses without `ERROR` or `MISSING` nodes.
 
 To reproduce the query and fixture checks, build the grammar from a sibling
@@ -36,6 +39,8 @@ checkout at the revision pinned in `extension.toml`, register it under the
 tree-sitter query --scope text.carve languages/carve/highlights.scm tests/fixtures/99-kitchen-sink.crv
 tree-sitter parse --scope text.carve tests/fixtures/99-kitchen-sink.crv
 node scripts/highlight-captures.mjs
+node --test scripts/extension.test.mjs
+cargo test
 git diff --check
 ```
 
@@ -69,6 +74,14 @@ extensions, comments, math, code blocks, and links are highlighted.
 ## Fixtures
 
 The documents under `tests/fixtures/` exercise representative real-world
-syntax and support both automated parsing checks and manual validation. They are Carve 0.2 source, lint and `fmt --check` clean with the
-0.2 CLI, except `12-unclosed-frontmatter.crv`, which keeps an unclosed
-frontmatter block on purpose to check the grammar's recovery.
+syntax and support both automated parsing checks and manual validation. They are
+Carve 0.2 source, lint and `fmt --check` clean with the 0.2 CLI, except for
+three files that keep other spellings on purpose:
+
+- `12-unclosed-frontmatter.crv` leaves a frontmatter block unclosed to check the
+  grammar's recovery. Both `lint` and `fmt --check` report it.
+- `14-leaf-extension.crv` has an attribute line above a leaf extension, which
+  `fmt` moves onto the extension line.
+- `15-opener-attributes.crv` has attributes on fence and div openers, which `fmt`
+  moves above the block. `lint` also warns about its figure group without a
+  caption.

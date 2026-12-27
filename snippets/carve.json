@@ -34,7 +34,7 @@
   },
   "Task item": {
     "prefix": "task",
-    "body": ["- [${1| ,x,-,>,?,_|}] $0"],
+    "body": ["- [${1| ,x,/,-,>,!,?,_|}] $0"],
     "description": "Task list item (any spec state)"
   },
   "Line block": {
