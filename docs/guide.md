@@ -34,16 +34,17 @@ grammar.
   `csv` language the fence injects; without it the body stays plain. No
   extension in the registry provides `tsv`, so `tsv` bodies stay plain.
 - LaTeX highlighting inside math spans/blocks.
-- Bracket matching and autoclose pairs for `[]`, `()`, `{}`, `/`, `_`, `*`, and
-  backticks.
+- Bracket matching and autoclose for `[]`, `()` and `{}`, and autoclose for
+  `"`. The markup characters `/`, `_`, `*` and backticks do not close
+  automatically.
 - Outline view based on document headings, including headings inside
-  containers, quotes and list items, and div/admonition blocks.
+  containers, quotes and list items, and divs and admonitions with a type name
+  or a title.
 - `%%` line comments for comment toggling.
 - Snippets for common constructs: `adm` (admonition), `div`, `code` (fenced
   block), `table`, `fm` (frontmatter), `fn` (footnote), `task` (task item,
   any spec state).
-- Editor scopes that keep emphasis/verbatim autoclose out of code spans and
-  comments.
+- Editor scopes that keep `"` autoclose out of code spans and math.
 - Carve file association for `.crv`.
 
 ## Export and import
@@ -52,9 +53,14 @@ grammar.
 
 With a `.crv` file open, use the code actions menu (`ctrl-.` on Linux and
 Windows, `cmd-.` on macOS). By default, carve-lsp offers **Export as Markdown**
-and **Export as HTML**. Zed opens the result in an unsaved buffer next to the
-source. For example, save the buffer to write `notes.md` or `notes.html` next
-to `notes.crv`.
+and **Export as HTML**. Each action targets the file with the same name next to
+the source: `notes.crv` exports to `notes.md` or `notes.html`. Zed opens the
+result in an unsaved buffer. Save the buffer to write the file.
+
+If the target already exists, the export replaces its whole content without
+asking first. Exporting `README.crv` as Markdown next to a hand-written
+`README.md` replaces that README. Rename or copy the existing file before you
+export.
 
 ### Enable PDF export
 
@@ -81,7 +87,8 @@ Installing a converter alone does not enable **Export as PDF**. Set
 ```
 
 Restart the language server, then choose **Export as PDF** from the code
-actions menu. The server writes `notes.pdf` directly next to `notes.crv`.
+actions menu. The server writes `notes.pdf` directly next to `notes.crv` and
+replaces a file of that name.
 
 ### Import from Markdown or HTML
 
