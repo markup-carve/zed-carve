@@ -120,21 +120,20 @@
   (#match? @_cell "^=([ \\t{<>?~]|$)"))
 
 ; A cell holding only `^` or `<` is a row span or a column span, behind an
-; optional header mark (C2-B-172).
+; optional header mark and attribute blocks (C2-B-171, C2-B-172). The text
+; decides, since the grammar has no attribute node for a glued or chained block.
 ([
   (table_header (table_cell ["^" "<"] @operator .) @_cell)
   (table_row (table_cell ["^" "<"] @operator .) @_cell)
 ]
-  (#match? @_cell "^(=[ \\t])?[ \\t]*[<^][ \\t]*$"))
+  (#match? @_cell "^(=[ \\t]|=?\\{(([<>~][\\^~v]?|\\?[\\^~v])([ \\t]*[.#:A-Za-z_]([^{}\"']|\"([^\"\\\\]|\\\\.)*\"|'([^'\\\\]|\\\\.)*')*)?|[ \\t]*[.#:A-Za-z_]([^{}\"']|\"([^\"\\\\]|\\\\.)*\"|'([^'\\\\]|\\\\.)*')*)\\}(\\{[ \\t]*[.#:A-Za-z_]([^{}\"']|\"([^\"\\\\]|\\\\.)*\"|'([^'\\\\]|\\\\.)*')*\\})*)?[ \\t]*[<^][ \\t]*$"))
 
-; The same behind an attribute block.
+; `|=<|` is a header mark and a column span in one token.
 ([
-  (table_header
-    (table_cell . (table_cell_attributes) ["^" "<"] @operator .) @_cell)
-  (table_row
-    (table_cell . (table_cell_attributes) ["^" "<"] @operator .) @_cell)
+  (table_header (table_cell (operator_run) @operator) @_cell)
+  (table_row (table_cell (operator_run) @operator) @_cell)
 ]
-  (#match? @_cell "^=?(\\{([^{}\"]|\"([^\"\\\\]|\\\\.)*\")*\\})+[ \\t]*[<^][ \\t]*$"))
+  (#match? @_cell "^=<[ \\t]*$"))
 
 (table_caption (marker) @punctuation.special)
 (table_caption) @emphasis
