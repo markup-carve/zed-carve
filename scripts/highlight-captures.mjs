@@ -134,9 +134,25 @@ const CASES = [
     { name: 'the second native header cell', source: '|= Name |= Qty |\n| a | 1 |\n', at: [0, 9], expect: 'title', under: true },
     { name: 'a data cell below native headers', source: '|= Name |= Qty |\n| a | 1 |\n', at: [1, 1], expect: null },
     { name: 'a native row header in a body row', source: '| a |= b |\n', at: [0, 5], expect: 'title', under: true },
-    { name: 'deprecated glued alignment has no header color', source: '|=> Qty |\n| 1 |\n', at: [0, 1], expect: null, under: true },
+    { name: 'an alignment mark outside a brace block is header text', source: '|=> Qty | x |\n', at: [0, 1], expect: 'title' },
     { name: 'an empty native header cell', source: '|= |= a |\n| 1 | 2 |\n', at: [0, 1], expect: 'title', under: true },
     { name: 'control: =x with no padding space is a data cell', source: '|=x |\n| a |\n', at: [0, 1], expect: null },
+    { name: 'a header cell with a tab behind its mark', source: '|=\tQty | next |\n', at: [0, 1], expect: 'title', under: true },
+    { name: 'the mark of a header cell with a tab behind it', source: '|=\tQty | next |\n', at: [0, 1], expect: 'operator' },
+    { name: 'an empty header cell with no padding', source: '|=| test |\n', at: [0, 1], expect: 'title', under: true },
+    { name: 'the mark of an empty header cell with no padding', source: '|=| test |\n', at: [0, 1], expect: 'operator' },
+    { name: 'a header cell whose text starts with a question mark', source: '|=?abc | hi |\n', at: [0, 1], expect: 'title', under: true },
+    { name: 'a header cell with a glued attribute block', source: '|={.x}a | b |\n', at: [0, 1], expect: 'title', under: true },
+    { name: 'control: a double equals cell is a data cell', source: '|==a | b |\n', at: [0, 1], expect: null },
+    { name: 'control: a continuation fragment is no header', source: '| a | b |\n+ x |= words |\n', at: [1, 5], expect: null },
+    { name: 'control: a continuation fragment is no column span', source: '| a | b |\n+ x | < |\n', at: [1, 6], expect: null },
+    { name: 'control: a continuation fragment is no row span', source: '| a | b |\n+ x | ^ |\n', at: [1, 6], expect: null },
+    { name: 'a row span in a header cell', source: '|= A |= B |\n|= ^ |= C |\n', at: [1, 3], expect: 'operator' },
+    { name: 'a column span in a header cell of a body row', source: '| a |= < |\n', at: [0, 7], expect: 'operator' },
+    { name: 'a row span behind an attribute block', source: '| a |\n|{t="}"} ^ |\n', at: [1, 9], expect: 'operator' },
+    { name: 'a row span behind a header attribute block', source: '|= a |\n|={.x} ^ |\n', at: [1, 7], expect: 'operator' },
+    { name: 'control: a caret behind header text is text', source: '| a |= b ^ |\n', at: [0, 9], expect: null },
+    { name: 'control: a caret behind attributes and text is text', source: '|{.x} b ^ | c |\n', at: [0, 8], expect: null },
     { name: 'inline markup inside a native header keeps its color', source: '|= {=x=} |\n| a |\n', at: [0, 3], expect: 'punctuation.delimiter' },
     { name: 'a header whose attribute value holds a brace', source: '|={> title="a}b"} H |\n| x |\n', at: [0, 1], expect: 'attribute' },
     { name: 'a header with a braced attribute value is a header', source: '|={> title="a}b"} H |\n| x |\n', at: [0, 1], expect: 'title', under: true },
@@ -567,7 +583,7 @@ try {
         console.log(`highlight captures: the query did not run (exit ${run.status})`);
         console.log(run.stdout ?? '');
         console.log(run.stderr ?? '');
-        process.exit(1);
+        throw new Error('the highlight query did not run');
     }
 
     /*
@@ -666,10 +682,10 @@ try {
     if (fails.length) {
         console.log(`highlight captures: ${fails.length} of ${CASES.length} failing`);
         for (const failure of fails) console.log(failure);
-        process.exit(1);
+        process.exitCode = 1;
+    } else {
+        console.log(`highlight captures: ${CASES.length} shapes resolve as expected`);
     }
-
-    console.log(`highlight captures: ${CASES.length} shapes resolve as expected`);
 } finally {
     rmSync(dir, { recursive: true, force: true });
 }

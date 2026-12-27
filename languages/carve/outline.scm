@@ -31,3 +31,10 @@
 (div
   (div_marker_begin) @annotation
   (admonition_type) @name) @item
+
+; A title may stand without a name (C2-B-119).
+(div
+  (div_marker_begin) @annotation
+  !type
+  title: (div_title
+    (content) @name)) @item
