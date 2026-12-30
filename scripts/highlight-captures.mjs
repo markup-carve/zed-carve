@@ -55,10 +55,12 @@ const NOT_A_COLOR = new Set(['none', 'conceal', 'spell', 'nospell']);
  * The one directive every include row reads, so the columns below stay in step
  * with a single line of source.
  *
- *   See {{ chapters/intro.crv #intro @level:2 }} here.
- *   0   4  7                  26     33     40 42
+ *   {{ chapters/intro.crv #intro @shift:2 }}
+ *   0  3                  22     29     36 38
+ *
+ * An include is a block, a directive alone on its line (C2-B-156).
  */
-const INCLUDE_DIRECTIVE = 'See {{ chapters/intro.crv #intro @level:2 }} here.\n';
+const INCLUDE_DIRECTIVE = '{{ chapters/intro.crv #intro @shift:2 }}\n';
 
 /*
  * The quoted-option-value rows below each read a single directive, so the
@@ -66,11 +68,11 @@ const INCLUDE_DIRECTIVE = 'See {{ chapters/intro.crv #intro @level:2 }} here.\n'
  */
 const QUOTED_OPTION_DIRECTIVE = '{{ ch.crv @label:"two words" }}\n';
 const QUOTED_HASH_DIRECTIVE = '{{ ch.crv @label:"a #tag" }}\n';
-const GLUED_OPTION_DIRECTIVE = 'See {{ ch.crv@shift:auto }} here.\n';
-const GLUED_SELECTOR_AND_OPTION_DIRECTIVE = 'See {{ ch.crv#Intro@shift:auto }} here.\n';
-const PADDED_SELECTOR_GLUED_OPTION_DIRECTIVE = 'See {{ ch.crv #Intro@shift:auto }} here.\n';
+const GLUED_OPTION_DIRECTIVE = '{{ ch.crv@shift:auto }}\n';
+const GLUED_SELECTOR_AND_OPTION_DIRECTIVE = '{{ ch.crv#Intro@shift:auto }}\n';
+const PADDED_SELECTOR_GLUED_OPTION_DIRECTIVE = '{{ ch.crv #Intro@shift:auto }}\n';
 const UNTERMINATED_QUOTE_DIRECTIVE = '{{ ch.crv @label:"two words }}\n';
-const PAIR_IN_QUOTED_VALUE_DIRECTIVE = '{{ ch.crv @label:"a }} b" }} tail\n';
+const PAIR_IN_QUOTED_VALUE_DIRECTIVE = '{{ ch.crv @label:"a }} b" }}\n';
 
 /*
  * Shapes the Carve 0.2 grammar does not parse yet. A pending case that fails is
@@ -95,6 +97,9 @@ const CASES = [
     { name: 'snippet definition separator', source: '{$ver}: 0.2.3\n', at: [0, 6], expect: 'punctuation.delimiter' },
     { name: 'snippet use name', source: 'Use {{ $ver }}.\n', at: [0, 8], expect: 'variable' },
     { name: 'snippet use marker', source: 'Use {{ $ver }}.\n', at: [0, 4], expect: 'punctuation.special' },
+    { name: 'link title', source: 'a [b](c "T") d\n', at: [0, 8], expect: 'string' },
+    { name: 'image title', source: 'a ![b](c "T") d\n', at: [0, 9], expect: 'string' },
+    { name: 'link definition title', source: '[a]: b "T"\n', at: [0, 7], expect: 'string' },
     { name: 'kbd on a span', source: '[Tab]{kbd}\n', at: [0, 6], expect: 'attribute' },
     { name: 'abbr on a span', source: '[ABC]{abbr=ABC}\n', at: [0, 6], expect: 'attribute' },
     { name: 'time on a span', source: '[10:00]{time=10:00}\n', at: [0, 8], expect: 'attribute' },
@@ -389,43 +394,43 @@ const CASES = [
     {
         name: 'the include opener is punctuation',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 4],
+        at: [0, 0],
         expect: 'punctuation.special',
     },
     {
         name: 'the include path is a path, not prose',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 7],
+        at: [0, 3],
         expect: 'string.special',
     },
     {
         name: 'the include section selector is a label, NOT a tag',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 26],
+        at: [0, 22],
         expect: 'label',
     },
     {
         name: 'an include option name is a variable, NOT a mention',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 33],
+        at: [0, 29],
         expect: 'variable',
     },
     {
         name: 'the include option separator is a delimiter',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 39],
+        at: [0, 35],
         expect: 'punctuation.delimiter',
     },
     {
         name: 'the include option value is a constant',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 40],
+        at: [0, 36],
         expect: 'constant',
     },
     {
         name: 'the include closer is punctuation',
         source: INCLUDE_DIRECTIVE,
-        at: [0, 42],
+        at: [0, 38],
         expect: 'punctuation.special',
     },
     /*
@@ -436,47 +441,47 @@ const CASES = [
      * a `tag` node for its selector - a selector inside a directive painted as
      * a hashtag, which is what the rows above exist to prevent.
      *
-     *   See {{ ch.crv@shift:auto }} here.
-     *   0   4  7     13    19
-     *   See {{ ch.crv#Intro@shift:auto }} here.
-     *   0   4  7     13    19    25
-     *   See {{ ch.crv #Intro@shift:auto }} here.
-     *   0   4  7      14    20    26
+     *   {{ ch.crv@shift:auto }}
+     *   0  3     9     15
+     *   {{ ch.crv#Intro@shift:auto }}
+     *   0  3     9     15    21
+     *   {{ ch.crv #Intro@shift:auto }}
+     *   0  3      10    16    22
      */
     {
         name: 'an option glued to the path is a variable, not prose',
         source: GLUED_OPTION_DIRECTIVE,
-        at: [0, 13],
+        at: [0, 9],
         expect: 'variable',
     },
     {
         name: 'the value of an option glued to the path is a constant',
         source: GLUED_OPTION_DIRECTIVE,
-        at: [0, 20],
+        at: [0, 16],
         expect: 'constant',
     },
     {
         name: 'a glued selector before a glued option is a label, NOT a tag',
         source: GLUED_SELECTOR_AND_OPTION_DIRECTIVE,
-        at: [0, 13],
+        at: [0, 9],
         expect: 'label',
     },
     {
         name: 'an option glued to a glued selector is a variable',
         source: GLUED_SELECTOR_AND_OPTION_DIRECTIVE,
-        at: [0, 19],
+        at: [0, 15],
         expect: 'variable',
     },
     {
         name: 'a padded selector before a glued option is a label, NOT a tag',
         source: PADDED_SELECTOR_GLUED_OPTION_DIRECTIVE,
-        at: [0, 14],
+        at: [0, 10],
         expect: 'label',
     },
     {
         name: 'an option glued to a padded selector is a variable',
         source: PADDED_SELECTOR_GLUED_OPTION_DIRECTIVE,
-        at: [0, 20],
+        at: [0, 16],
         expect: 'variable',
     },
     /*
@@ -533,13 +538,13 @@ const CASES = [
      * The pinned grammar admits `}` in the quoted alternatives, so the value
      * reaches its closing quote and the closer is the later pair.
      *
-     *   {{ ch.crv @label:"a }} b" }} tail
+     *   {{ ch.crv @label:"a }} b" }}
      *   0  3      10    16 17     25 26
      *
      * Both rows name a span or a position the superseded reading puts
      * elsewhere, which is what makes them discriminate: under the old pin the
      * value stopped at `"a` (17-19) and the pair at column 20 was the closer,
-     * leaving `b" }} tail` as ordinary text. The capture NAME alone is the same
+     * leaving `b" }}` as ordinary text. The capture NAME alone is the same
      * `constant` either way, so the value row asserts `end` - without it the row
      * would be green under both readings and pin nothing.
      */
@@ -557,20 +562,26 @@ const CASES = [
         expect: 'punctuation.special',
     },
     /*
-     * The control on the widening: the quoted alternatives require their
-     * closing quote, so an unterminated one falls back to the unquoted run and
-     * still stops at the space. A value that ran to the closer instead would
-     * pass every row above.
+     * The control on the widening: an unterminated quote is no option value, so
+     * the line is text and its `@label` a mention. A value that ran to the
+     * closer instead would pass every row above.
      *
      *   {{ ch.crv @label:"two words }}
      *   0  3      10    16 17   21
      */
     {
-        name: 'control: an unterminated quote still stops at the space',
+        name: 'control: an unterminated quote is no option value',
         source: UNTERMINATED_QUOTE_DIRECTIVE,
         at: [0, 17],
-        expect: 'constant',
-        end: [0, 21],
+        expect: null,
+        pending: 'markup-carve/tree-sitter-carve#838',
+    },
+    {
+        name: 'control: an include inside a line of text is text',
+        source: 'See {{ ch.crv #intro }} here.\n',
+        at: [0, 7],
+        expect: null,
+        pending: 'markup-carve/tree-sitter-carve#838',
     },
     {
         name: 'control: a tag outside a directive is still a tag',
