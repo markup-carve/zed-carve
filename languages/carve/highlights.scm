@@ -165,6 +165,9 @@
   (list_marker_upper_roman_paren)
 ] @punctuation.special
 
+; A `+` that attaches the next block to a list item or quote (C2-B-059).
+(list_continuation_marker) @punctuation.special
+
 (list_marker_task (unchecked)) @punctuation.special
 (list_marker_task (checked)) @punctuation.special
 ; The box of an ordered item (C2-B-046).
@@ -383,6 +386,14 @@
         value: (include_option_value) @_language)))
   (#eq? @attribute "table")
   (#eq? @_option "@code")
+  (#any-of? @_language "csv" "tsv" "\"csv\"" "\"tsv\"" "'csv'" "'tsv'"))
+
+; `{table}` at the end of a csv or tsv fence opener makes a table too (C2-B-255).
+((table
+  language: (language) @_language
+  attributes: (opener_attributes
+    (args (boolean_attribute (key) @attribute))))
+  (#eq? @attribute "table")
   (#any-of? @_language "csv" "tsv"))
 
 ; The language attribute: `{:fr}`, `{:zh-Hant}` (markup-carve/carve#1114).
