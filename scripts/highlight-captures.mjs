@@ -112,6 +112,15 @@ const CASES = [
     { name: 'table above a tsv code include', source: '{table}\n{{ data.tsv @code:tsv }}\n', at: [0, 1], expect: 'attribute' },
     { name: 'table above a quoted csv code include', source: '> {table}\n> {{ data.csv @code:csv }}\n', at: [0, 3], expect: 'attribute' },
     { name: 'table above a code include of another language', source: '{table}\n{{ a.js @code:js }}\n', at: [0, 1], expect: 'property' },
+    { name: 'table above a double-quoted csv code include', source: '{table}\n{{ data.csv @code:"csv" }}\n', at: [0, 1], expect: 'attribute' },
+    { name: 'table above a single-quoted tsv code include', source: "{table}\n{{ data.tsv @code:'tsv' }}\n", at: [0, 1], expect: 'attribute' },
+    { name: 'table on a csv opener', source: '```csv {table}\na,b\n```\n', at: [0, 8], expect: 'attribute' },
+    { name: 'table on a tsv opener behind a class', source: '```tsv {.x table}\na\tb\n```\n', at: [0, 11], expect: 'attribute' },
+    { name: 'language of a csv opener with table', source: '```csv {table}\na,b\n```\n', at: [0, 3], expect: 'attribute' },
+    { name: 'table on another language opener', source: '```python {table}\nx\n```\n', at: [0, 11], expect: 'property' },
+    { name: 'attaching plus in a list item', source: '- a\n+\nb\n', at: [1, 0], expect: 'punctuation.special' },
+    { name: 'attaching plus in a quote', source: '> a\n+\nb\n', at: [1, 0], expect: 'punctuation.special' },
+    { name: 'refused plus is text', source: '- a\n\n+\nb\n', at: [2, 0], expect: null },
     { name: 'table above a plain csv include', source: '{table}\n{{ data.csv }}\n', at: [0, 1], expect: 'property' },
     /*
      * Opener attributes (C2-B-254): the run that ends a fence or div opener is
