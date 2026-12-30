@@ -119,6 +119,13 @@
 ]
   (#match? @_cell "^=([ \\t{<>?~]|$)"))
 
+; The anchor above also matches a later `=`, which is header text.
+([
+  (table_header (table_cell "=" "=" @title) @_cell)
+  (table_row (table_cell "=" "=" @title) @_cell)
+]
+  (#match? @_cell "^=([ \\t{<>?~]|$)"))
+
 ; A cell holding only `^` or `<` is a row span or a column span, behind an
 ; optional header mark (C2-B-172).
 ([
