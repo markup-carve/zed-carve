@@ -188,6 +188,7 @@
   (en_dash)
   (em_dash)
   (quotation_marks)
+  (typographic_sign)
 ] @string.special
 
 ; C2-I-115 arrows and C2-I-117 comparisons are colored only when the entire
@@ -333,6 +334,8 @@
 ; The attribute run that ends a fence or div opener (C2-B-254). It must sit
 ; below the `@text.literal` fence pattern, or the braces paint as code.
 (opener_attributes ["{" "}"] @punctuation.bracket)
+; The attribute run behind a row's closing pipe (C2-B-167).
+(table_row_attributes ["{" "}"] @punctuation.bracket)
 
 ; Attribute parts, and the colon fence's TYPE WORD. The second used to be
 ; spelled `class_name` too, which is what the attribute rule is called;
