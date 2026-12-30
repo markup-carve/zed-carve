@@ -434,6 +434,9 @@
   (link_destination)
 ] @link_uri
 
+; The quoted title of a link, an image or a link definition.
+(link_title) @string
+
 ; A crossref with auto text is a LINK but not a URL: the renderer resolves the
 ; heading id to the target's own text, so it takes @link_text rather than the
 ; @link_uri above. It used to parse as an autolink and take that capture, which

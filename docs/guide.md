@@ -43,7 +43,8 @@ grammar.
 - `%%` line comments for comment toggling.
 - Snippets for common constructs: `adm` (admonition), `div`, `code` (fenced
   block), `table`, `fm` (frontmatter), `fn` (footnote), `task` (task item,
-  any spec state).
+  any spec state), `lineblock` (line block), `quote` (fenced block quote),
+  `hardbreaks` (every line break kept).
 - Editor scopes that keep `"` autoclose out of code spans and math.
 - Carve file association for `.crv`.
 
@@ -93,7 +94,8 @@ replaces a file of that name.
 ### Import from Markdown or HTML
 
 Install the `carve` CLI on your `PATH` with
-`npm install -g @markup-carve/carve` or `cargo install carve-lang`.
+`npm install -g @markup-carve/carve` (Node.js 20.19 or later) or
+`cargo install carve-lang`.
 Add this task to `~/.config/zed/tasks.json` on systems with a POSIX shell:
 
 ```json

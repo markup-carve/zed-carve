@@ -26,8 +26,8 @@ push and pull request:
 - The pinned grammar passes its corpus.
 - Every query compiles against that exact grammar revision.
 - The captures an editor would actually paint resolve as expected.
-- The outline lists the expected names, the task snippet offers every state, and
-  a failed capture check leaves no temporary files.
+- The outline lists the expected names, the admonition and task snippets
+  offer every kind and state, and a failed capture check leaves no temporary files.
 - A failed update check keeps an installed language server usable.
 - Every fixture parses without `ERROR` or `MISSING` nodes.
 
@@ -64,7 +64,7 @@ The script shells out to the tree-sitter CLI, so it needs no dependencies of its
 own. Point it at a specific CLI and config with `TS_CLI` and `TS_CONFIG_PATH`:
 
 ```bash
-TS_CLI="npx --yes tree-sitter-cli@0.22.1" node scripts/highlight-captures.mjs
+TS_CLI="npx --yes tree-sitter-cli@0.22.6" node scripts/highlight-captures.mjs
 ```
 
 For manual validation, install the dev extension and open
@@ -76,7 +76,7 @@ extensions, comments, math, code blocks, and links are highlighted.
 The documents under `tests/fixtures/` exercise representative real-world
 syntax and support both automated parsing checks and manual validation. They are
 Carve 0.2 source, lint and `fmt --check` clean with the 0.2 CLI, except for
-three files that keep other spellings on purpose:
+these files:
 
 - `12-unclosed-frontmatter.crv` leaves a frontmatter block unclosed to check the
   grammar's recovery. Both `lint` and `fmt --check` report it.
@@ -85,3 +85,5 @@ three files that keep other spellings on purpose:
 - `15-opener-attributes.crv` has attributes on fence and div openers, which `fmt`
   moves above the block. `lint` also warns about its figure group without a
   caption.
+- `99-kitchen-sink.crv` includes two files that do not exist, which `lint`
+  reports.

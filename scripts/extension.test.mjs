@@ -37,6 +37,13 @@ test('the outline lists a div with a type name and a title once', (t) => {
     assert.deepEqual(outlineNames(t, '::: note "Budget"\nPlan\n:::\n'), ['note']);
 });
 
+test('the admonition snippet offers every built-in kind', () => {
+    const snippets = JSON.parse(readFileSync(file('snippets/carve.json'), 'utf8'));
+    const [, choices] = /\$\{1\|(.*)\|\}/.exec(snippets['Admonition'].body[0]);
+    const kinds = ['note', 'tip', 'warning', 'danger', 'info', 'success', 'example', 'quote'];
+    assert.deepEqual(choices.split(','), kinds);
+});
+
 test('the task snippet offers every task state', () => {
     const snippets = JSON.parse(readFileSync(file('snippets/carve.json'), 'utf8'));
     const [, choices] = /\$\{1\|(.*)\|\}/.exec(snippets['Task item'].body[0]);
