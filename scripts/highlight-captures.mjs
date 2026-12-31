@@ -107,7 +107,7 @@ const CASES = [
     { name: 'link definition title', source: '[a]: b "T"\n', at: [0, 7], expect: 'string' },
     { name: 'trademark sign', source: 'a (tm) b\n', at: [0, 2], expect: 'string.special' },
     { name: 'plus-minus sign', source: 'a +- b\n', at: [0, 2], expect: 'string.special' },
-    { name: 'plus-minus beside another plus', source: 'a ++- b\n', at: [0, 2], expect: null },
+    { name: 'plus-minus beside another plus', source: 'a ++- b\n', at: [0, 3], expect: null },
     { name: 'row attribute brace', source: '| a |{.r #i}\n', at: [0, 5], expect: 'punctuation.bracket' },
     { name: 'row attribute class', source: '| a |{.r #i}\n', at: [0, 6], expect: 'type' },
     { name: 'row attribute id', source: '| a |{.r #i}\n', at: [0, 9], expect: 'tag' },
