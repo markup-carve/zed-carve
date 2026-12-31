@@ -8,6 +8,25 @@ Releases before 0.1.4 are described on the
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-31
+
+### Fixes
+
+- The language server starts without a network connection when it is already installed. A failed npm lookup used to stop it (#155).
+- Header cells with a tab, no padding or a `?` behind the `|=` mark take the header color, and so does a later `=` in the cell text, as in `|= x = y |`. Text in a `+` continuation row is no longer colored as a header or a span mark (#155, #159).
+- The span marks `^` and `<` have their color behind a header mark and behind an attribute block, as in `|{.x} ^ |` (#155).
+- The outline lists a div that has a title but no type name, such as `::: "Budget"` (#155).
+- The quoted title of a link, an image or a link definition is colored as a string instead of as part of the address (#158).
+- The `task` snippet offers the missing states `/` and `!`, and the `adm` snippet offers all eight admonition kinds (#155, #158).
+- The signs `(tm)` and `+-` are colored, and so is an attribute block behind a table row or an inline element, as in `| a |{.r}` and `*b*{.x}`. The grammar is now tree-sitter-carve 0.2.3 (#161).
+- A code fence in a quote closes after a blank quoted line, and an include inside a line of text is no longer colored as one (#161).
+- The guide says that an export replaces an existing target file, which pairs close automatically, and which Node.js version the Carve CLI needs. It lists every snippet (#155, #158).
+
+### Improvements
+
+- The `+` that attaches a block to a list item or quote is colored as punctuation. A `+` that attaches nothing stays plain (#157).
+- The `table` key on a CSV or TSV fence opener has the color of a reserved key, as on the line above a fence. `{table}` above an include also accepts a quoted language, `@code:"csv"` (#157).
+
 ## [0.2.4] - 2026-12-19
 
 ### Fixes
