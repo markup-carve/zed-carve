@@ -18,6 +18,8 @@ Releases before 0.1.4 are described on the
 - The outline lists a div that has a title but no type name, such as `::: "Budget"` (#155).
 - The quoted title of a link, an image or a link definition is colored as a string instead of as part of the address (#158).
 - The `task` snippet offers the missing states `/` and `!`, and the `adm` snippet offers all eight admonition kinds (#155, #158).
+- The signs `(tm)` and `+-` are colored, and so is an attribute block behind a table row or an inline element, as in `| a |{.r}` and `*b*{.x}`. The grammar is now tree-sitter-carve 0.2.3 (#161).
+- A code fence in a quote closes after a blank quoted line, and an include inside a line of text is no longer colored as one (#161).
 - The guide says that an export replaces an existing target file, which pairs close automatically, and which Node.js version the Carve CLI needs. It lists every snippet (#155, #158).
 
 ### Improvements
