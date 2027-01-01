@@ -13,7 +13,7 @@ capabilities = []
 
 [grammars.carve]
 repository = "https://github.com/markup-carve/tree-sitter-carve"
-rev = "5cd6038a2be155397931da201f9a15d085492914"
+rev = "838e101991f97c0ac9a2fd1918fe40fae2bb07c5"
 
 [language_servers.carve-lsp]
 name = "Carve LSP"
